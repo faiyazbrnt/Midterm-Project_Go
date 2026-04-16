@@ -53,3 +53,14 @@ class DataResponse(BaseModel):
     total: int
     items: list[DataRecord]
 
+
+class RealtimeCryptoAsset(BaseModel):
+    usd: float | None
+
+
+class RealtimeCryptoResponse(BaseModel):
+    bitcoin: RealtimeCryptoAsset
+    ethereum: RealtimeCryptoAsset
+    timestamp: str
+    message: str | None = None
+

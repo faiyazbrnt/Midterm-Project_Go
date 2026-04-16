@@ -65,6 +65,157 @@ p {
   box-shadow: 0 18px 30px rgba(22, 32, 42, 0.18);
 }
 
+.realtime-section {
+  margin-bottom: 24px;
+}
+
+.realtime-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.realtime-header h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.realtime-copy {
+  color: #5d6976;
+  max-width: 760px;
+  line-height: 1.55;
+}
+
+.realtime-status {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  min-width: 180px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.status-polling,
+.status-connected {
+  background: rgba(44, 110, 98, 0.12);
+  color: #2c6e62;
+}
+
+.status-connecting,
+.status-idle {
+  background: rgba(24, 90, 219, 0.12);
+  color: #185adb;
+}
+
+.status-error,
+.status-closed {
+  background: rgba(220, 107, 47, 0.12);
+  color: #dc6b2f;
+}
+
+.status-meta {
+  color: #5d6976;
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.realtime-warning,
+.realtime-error {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.realtime-warning {
+  background: rgba(224, 161, 0, 0.12);
+  color: #8a5b00;
+}
+
+.realtime-error {
+  background: rgba(220, 107, 47, 0.12);
+  color: #8f3f1d;
+}
+
+.realtime-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.realtime-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(246, 248, 251, 0.92));
+  border: 1px solid rgba(22, 32, 42, 0.08);
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 16px 28px rgba(22, 32, 42, 0.08);
+}
+
+.realtime-card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.realtime-asset-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #16202a;
+}
+
+.realtime-asset-meta {
+  margin-top: 4px;
+  color: #66727f;
+  font-size: 0.92rem;
+}
+
+.realtime-price {
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  margin-bottom: 12px;
+}
+
+.realtime-footnote {
+  color: #66727f;
+  font-size: 0.9rem;
+}
+
+.trend-pill {
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trend-up {
+  background: rgba(44, 110, 98, 0.12);
+  color: #2c6e62;
+}
+
+.trend-down {
+  background: rgba(220, 107, 47, 0.12);
+  color: #dc6b2f;
+}
+
+.trend-neutral {
+  background: rgba(24, 90, 219, 0.12);
+  color: #185adb;
+}
+
 .panel {
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(22, 32, 42, 0.08);
@@ -195,9 +346,11 @@ thead th {
 
 @media (max-width: 960px) {
   .hero,
+  .realtime-header,
   .filter-bar,
   .kpi-grid,
-  .chart-grid {
+  .chart-grid,
+  .realtime-grid {
     grid-template-columns: 1fr;
   }
 
@@ -208,6 +361,15 @@ thead th {
   .hero-badge {
     display: inline-block;
     margin-top: 16px;
+  }
+
+  .realtime-header {
+    display: block;
+  }
+
+  .realtime-status {
+    justify-items: start;
+    margin-top: 14px;
   }
 
   .chart-grid .chart-panel:last-child {

@@ -28,10 +28,15 @@ The selected dataset is a structured retail transactions dataset with 15,000 row
 App Dev-Midterm/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes.py
-│   │   ├── models/schemas.py
-│   │   ├── services/analytics.py
-│   │   ├── services/data_loader.py
+│   │   ├── api/
+│   │   │   ├── realtime.py
+│   │   │   └── routes.py
+│   │   ├── models/
+│   │   │   └── schemas.py
+│   │   ├── services/
+│   │   │   ├── analytics.py
+│   │   │   ├── data_loader.py
+│   │   │   └── realtime.py
 │   │   ├── __init__.py
 │   │   ├── config.py
 │   │   └── main.py
@@ -49,8 +54,13 @@ App Dev-Midterm/
 │   │   │   ├── ChartPanel.jsx
 │   │   │   ├── DataTable.jsx
 │   │   │   ├── FilterBar.jsx
+│   │   │   ├── LiveTicker.jsx
+│   │   │   ├── RealtimeCryptoCard.jsx
 │   │   │   └── KpiCard.jsx
-│   │   ├── services/api.js
+│   │   ├── hooks/
+│   │   │   └── useRealtimeCrypto.js
+│   │   ├── services/
+│   │   │   └── api.js
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── styles.css
@@ -79,6 +89,7 @@ App Dev-Midterm/
 - Cleaning pipeline for null handling, normalization, and outlier removal
 - Supabase-ready schema and loader script
 - REST API endpoints for KPIs, rankings, trends, and filtered data
+- Real-time crypto prices powered by CoinGecko with polling and websocket support
 - Responsive dashboard with KPI cards, bar chart, line chart, pie chart, and filters
 - Local CSV fallback for easy demo mode
 
@@ -129,6 +140,7 @@ python scripts/load_to_supabase.py
 
 ```env
 DATA_SOURCE_MODE=supabase
+PHP_PER_USD=58.50
 ```
 
 ## API Endpoints
@@ -140,6 +152,30 @@ DATA_SOURCE_MODE=supabase
 - `GET /analytics/trends`
 - `GET /analytics/regions`
 - `GET /data`
+- `GET /realtime/crypto`
+- `WS /ws/crypto`
+
+## Real-Time Features
+
+The dashboard now includes a separate live data section for crypto prices so the static retail analytics and real-time market data stay cleanly separated.
+
+### Data Source
+- Provider: CoinGecko free public API
+- Endpoint: `https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd`
+- Assets tracked: Bitcoin and Ethereum
+
+### Update Mechanism
+- Backend: `GET /realtime/crypto` fetches live prices through an async service in `backend/app/services/realtime.py`
+- Cache: in-memory TTL cache is enabled to reduce unnecessary upstream calls
+- Frontend: `src/hooks/useRealtimeCrypto.js` polls every 8 seconds by default
+- Optional push updates: `WS /ws/crypto` is available for websocket-based live updates
+- Display: the frontend converts the CoinGecko USD feed to PHP for a Philippines-localized UI
+
+### Limitations
+- CoinGecko is a free public API, so rate limits can apply
+- The backend returns cached data when available if CoinGecko is slow, unavailable, or rate-limited
+- If no cached value exists yet, the API returns a fallback message and `null` prices instead of hard failing the dashboard
+- Update cadence is intentionally lightweight to avoid excessive requests and to stay friendly to free-tier usage
 
 ## Sample API Responses
 
@@ -147,11 +183,11 @@ DATA_SOURCE_MODE=supabase
 
 ```json
 {
-  "total_orders": 14407,
-  "total_revenue": 17189285.02,
-  "average_order_value": 1193.12,
-  "active_regions": 5,
-  "average_discount": 0.0761
+  "total_orders": 14381,
+  "total_revenue": 93437005.66,
+  "average_order_value": 6497.25,
+  "active_regions": 9,
+  "average_discount": 0.1516
 }
 ```
 
@@ -161,10 +197,10 @@ DATA_SOURCE_MODE=supabase
 {
   "items": [
     {
-      "category": "Home Goods",
-      "revenue": 3542105.28,
-      "orders": 2911,
-      "average_quantity": 2.88
+      "category": "Electronics",
+      "revenue": 28383467.97,
+      "orders": 2693,
+      "average_quantity": 4.15
     }
   ]
 }
@@ -176,43 +212,53 @@ DATA_SOURCE_MODE=supabase
 {
   "items": [
     {
-      "period": "2023-01",
-      "revenue": 727115.41,
-      "orders": 614
+      "period": "2024-01",
+      "revenue": 2535835.57,
+      "orders": 418
     }
   ]
 }
 ```
 
-### `GET /data?region=North&limit=2`
+### `GET /data?region=NCR&limit=2`
 
 ```json
 {
-  "total": 2848,
+  "total": 3742,
   "items": [
     {
-      "order_id": "ORD-03830",
-      "order_date": "2024-12-31",
-      "customer_id": "CUST-4767",
-      "region": "North",
-      "category": "Office Supplies",
-      "sub_category": "Desk Lamp",
-      "product_name": "Desk Lamp Lite",
-      "quantity": 2,
-      "unit_price": 581.05,
-      "discount": 0.1,
-      "sales_amount": 1045.89,
-      "normalized_sales": 0.2635,
-      "shipping_days": 3,
-      "payment_method": "Card"
+      "order_id": "ORD-02728",
+      "order_date": "2026-12-31",
+      "customer_id": "CUST-4981",
+      "region": "NCR",
+      "category": "Home Goods",
+      "sub_category": "Cookware Set",
+      "product_name": "Cookware Set Plus",
+      "quantity": 8,
+      "unit_price": 164.86,
+      "discount": 0.28,
+      "sales_amount": 949.59,
+      "normalized_sales": 0.0395,
+      "shipping_days": 6,
+      "payment_method": "GCash"
     }
   ]
+}
+```
+
+### `GET /realtime/crypto`
+
+```json
+{
+  "bitcoin": { "usd": 64000 },
+  "ethereum": { "usd": 3100 },
+  "timestamp": "2026-04-16T14:20:00+00:00"
 }
 ```
 
 ## Verification Notes
 - Raw dataset generated locally: 15,000 rows
-- Clean dataset produced locally: 14,407 rows
+- Clean dataset produced locally: 14,381 rows
 - Backend endpoints verified locally with FastAPI test calls
 - Frontend production build verified with `npm run build`
 - `pandas` is still the intended processing library under the SOP, but this repo also includes a standard-library fallback so the project remains runnable on Python 3.14 environments where `pandas` wheels are not yet available
@@ -233,13 +279,15 @@ DATA_SOURCE_MODE=supabase
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variable: `VITE_API_BASE_URL`
+- Optional environment variables: `VITE_REALTIME_TRANSPORT`, `VITE_REALTIME_REFRESH_INTERVAL_MS`
+- Optional environment variable: `VITE_USD_TO_PHP_RATE`
 
 ## SOP Phase Checks
 Detailed SOP progress and validation notes are in [docs/phase-checks.md](./docs/phase-checks.md).
 
 ## Final Verification
 - Raw dataset generated: 15,000 rows
-- Clean dataset generated: 14,407 rows
+- Clean dataset generated: 14,381 rows
 - Backend deployed and verified on Render
 - Frontend deployed and verified on Vercel
 - API integration confirmed between frontend and backend

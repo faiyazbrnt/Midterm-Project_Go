@@ -1,4 +1,11 @@
 export default function DataTable({ rows }) {
+  const pesoFormatter = new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
   return (
     <section className="panel table-panel">
       <div className="panel-heading">
@@ -27,7 +34,7 @@ export default function DataTable({ rows }) {
                 <td>{row.order_id}</td>
                 <td>{row.region}</td>
                 <td>{row.category}</td>
-                <td>${row.sales_amount.toLocaleString()}</td>
+                <td>{pesoFormatter.format(row.sales_amount)}</td>
                 <td>{(row.discount * 100).toFixed(1)}%</td>
               </tr>
             ))}

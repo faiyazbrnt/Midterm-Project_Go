@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     data_source_mode: str = "csv"
     data_file: str = str(DATA_DIR / "retail_transactions_clean.csv")
     supabase_db_url: str | None = None
+    coingecko_base_url: str = "https://api.coingecko.com/api/v3"
+    realtime_cache_ttl_seconds: int = 8
+    realtime_poll_interval_seconds: int = 8
+    coingecko_timeout_seconds: float = 5.0
 
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / "backend" / ".env",
