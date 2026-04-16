@@ -219,6 +219,10 @@ DATA_SOURCE_MODE=supabase
 
 ## Deployment Notes
 
+### Live URLs
+- Backend: [https://midterm-project-go.onrender.com](https://midterm-project-go.onrender.com)
+- Frontend: [https://midterm-project-go.vercel.app](https://midterm-project-go.vercel.app)
+
 ### Render
 - Root directory: `backend`
 - Build command: `pip install -r requirements.txt`
@@ -232,3 +236,10 @@ DATA_SOURCE_MODE=supabase
 
 ## SOP Phase Checks
 Detailed SOP progress and validation notes are in [docs/phase-checks.md](./docs/phase-checks.md).
+
+## Final Verification
+- Raw dataset generated: 15,000 rows
+- Clean dataset generated: 14,407 rows
+- Backend deployed and verified on Render
+- Frontend deployed and verified on Vercel
+- API integration confirmed between frontend and backend

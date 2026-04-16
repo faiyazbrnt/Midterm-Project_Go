@@ -370,7 +370,7 @@ Make the dashboard mobile-friendly.
 
 ## Phase 7 - Deployment
 
-**Status:** Ready to Start
+**Status:** Completed
 
 ### Step 12: Deploy
 Deploy each component to the appropriate platform.
@@ -395,9 +395,22 @@ Deploy each component to the appropriate platform.
 - [x] Frontend is build-ready
 - [x] Backend is run-ready
 - [x] Environment variable examples prepared
-- [ ] Render deployment pending
-- [ ] Vercel deployment pending
-- [ ] Production API URL wiring pending
+- [x] Render deployment completed
+- [x] Vercel deployment completed
+- [x] Production API URL wired correctly
+
+#### Completion Update
+- Render backend URL: `https://midterm-project-go.onrender.com`
+- Vercel frontend URL: `https://midterm-project-go.vercel.app`
+- CORS configured to allow the deployed frontend origin
+- Live backend endpoints verified from the deployed frontend
+
+#### Phase Check
+- [x] Backend deployed to Render
+- [x] Frontend deployed to Vercel
+- [x] Live URLs confirmed
+- [x] Frontend and backend connected
+- [x] Production stack verified
 
 ---
 
