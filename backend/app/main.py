@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.realtime import router as realtime_router, ws_router as realtime_ws_router
 from app.api.routes import router
 from app.config import settings
 
@@ -16,4 +17,6 @@ app.add_middleware(
 )
 
 app.include_router(router, prefix=settings.api_prefix)
+app.include_router(realtime_router, prefix=settings.api_prefix)
+app.include_router(realtime_ws_router, prefix=settings.api_prefix)
 

@@ -17,6 +17,7 @@ import {
 import ChartPanel from './components/ChartPanel';
 import DataTable from './components/DataTable';
 import FilterBar from './components/FilterBar';
+import LiveTicker from './components/LiveTicker';
 import KpiCard from './components/KpiCard';
 import { api } from './services/api';
 
@@ -30,7 +31,21 @@ const initialFilters = {
 };
 
 function formatCurrency(value) {
-  return `$${Number(value).toLocaleString()}`;
+  return new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number(value));
+}
+
+function formatCurrencyShort(value) {
+  return new Intl.NumberFormat('en-PH', {
+    style: 'currency',
+    currency: 'PHP',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(Number(value));
 }
 
 export default function App() {
@@ -135,6 +150,8 @@ export default function App() {
         </div>
       </section>
 
+      <LiveTicker />
+
       <FilterBar
         filters={filters}
         options={meta.filters}
@@ -165,8 +182,8 @@ export default function App() {
                 <BarChart data={dashboard.top}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="category" />
-                  <YAxis />
-                  <Tooltip />
+                  <YAxis tickFormatter={formatCurrencyShort} />
+                  <Tooltip formatter={(value) => [formatCurrency(value), 'Revenue']} />
                   <Legend />
                   <Bar dataKey="revenue" fill="#dc6b2f" radius={[10, 10, 0, 0]} />
                 </BarChart>
@@ -178,8 +195,8 @@ export default function App() {
                 <LineChart data={dashboard.trends}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="period" />
-                  <YAxis />
-                  <Tooltip />
+                  <YAxis tickFormatter={formatCurrencyShort} />
+                  <Tooltip formatter={(value) => [formatCurrency(value), 'Revenue']} />
                   <Legend />
                   <Line type="monotone" dataKey="revenue" stroke="#185adb" strokeWidth={3} />
                 </LineChart>
@@ -201,7 +218,7 @@ export default function App() {
                       <Cell key={entry.region} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip formatter={(value) => [formatCurrency(value), 'Revenue']} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
